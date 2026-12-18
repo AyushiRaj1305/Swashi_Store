@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: swashi-store
+    runtime: node
+    plan: starter
+    buildCommand: node --version
+    startCommand: node server.mjs
+    disk:
+      name: inventory
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: DATA_DIR
+        value: /var/data
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: INSTAGRAM_HANDLE
+        sync: false
